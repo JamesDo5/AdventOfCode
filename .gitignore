@@ -1,0 +1,7 @@
+# Ignore files named "input" or "input.<extension>" in any directory
+input
+input.*
+
+# Do not ignore directories named "input" or "input.<extension>"
+!input/
+!input.*/
