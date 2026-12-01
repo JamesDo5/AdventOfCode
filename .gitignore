@@ -5,3 +5,7 @@ input.*
 # Do not ignore directories named "input" or "input.<extension>"
 !input/
 !input.*/
+
+# Annoying mac stuff
+.DS_Store
+
