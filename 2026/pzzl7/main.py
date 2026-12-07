@@ -1,0 +1,56 @@
+from collections import defaultdict
+
+
+def check_locked_substr(brcd, sbstr):
+    chck_str = ""
+    for _ in range(int(len(brcd)/len(sbstr))+1):
+        chck_str += sbstr
+    
+    return brcd == chck_str[:len(brcd)]
+
+
+def do_minlen(barcode):
+    # I feel there is some opportunity for dp here... maybe not?
+    for instr_len in range(1,len(barcode)+1):
+        failed = False
+
+        instr = barcode[:instr_len]
+        for barcode_chunk in range((int((len(barcode))/instr_len))+1):
+            if '?' in instr and check_locked_substr(barcode,instr):
+                return(instr_len)
+
+            if failed:
+                break
+
+            for instr_ind in range(instr_len):
+                barcode_ind = (barcode_chunk*instr_len)+instr_ind
+                if failed or barcode_ind > len(barcode)-1:
+                    break
+
+                if instr[instr_ind] != barcode[barcode_ind] and instr[instr_ind] != '?':
+                    failed = True
+                elif instr[instr_ind] != barcode[barcode_ind]:
+                    # instr[instr_ind] = barcode[barcode_ind]
+                    instr = instr[:instr_ind] + barcode[barcode_ind] + instr[instr_ind+1:]
+                
+        if not failed:
+            return instr_len
+
+
+def barcodes():
+    barcodes = []
+    with open('input.txt', 'r') as file:
+        for line in file:
+            barcodes.append(line.strip())
+
+    instructionlen_sum = 0
+    for barcode in barcodes:
+        instructionlen_sum += do_minlen(barcode)
+
+    return instructionlen_sum
+
+        
+if __name__ == "__main__":
+
+    print(barcodes())
+    # 13686 is too high
