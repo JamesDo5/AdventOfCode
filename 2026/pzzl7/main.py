@@ -5,8 +5,12 @@ def check_locked_substr(brcd, sbstr):
     chck_str = ""
     for _ in range(int(len(brcd)/len(sbstr))+1):
         chck_str += sbstr
-    
-    return brcd == chck_str[:len(brcd)]
+
+    for i in range(len(brcd)):
+        if brcd[i] != chck_str[i] and brcd[i] != '?':
+            return False
+
+    return True
 
 
 def do_minlen(barcode):
@@ -15,8 +19,8 @@ def do_minlen(barcode):
         failed = False
 
         instr = barcode[:instr_len]
-        for barcode_chunk in range((int((len(barcode))/instr_len))+1):
-            if '?' in instr and check_locked_substr(barcode,instr):
+        for barcode_chunk in range((int((len(barcode))/instr_len))+int(bool(len(barcode))/instr_len)):
+            if '?' not in instr and check_locked_substr(barcode,instr):
                 return(instr_len)
 
             if failed:
@@ -27,11 +31,10 @@ def do_minlen(barcode):
                 if failed or barcode_ind > len(barcode)-1:
                     break
 
-                if instr[instr_ind] != barcode[barcode_ind] and instr[instr_ind] != '?':
-                    failed = True
-                elif instr[instr_ind] != barcode[barcode_ind]:
-                    # instr[instr_ind] = barcode[barcode_ind]
+                if instr[instr_ind] != barcode[barcode_ind] and instr[instr_ind] == '?':
                     instr = instr[:instr_ind] + barcode[barcode_ind] + instr[instr_ind+1:]
+                elif instr[instr_ind] != barcode[barcode_ind] != '?':
+                    failed = True
                 
         if not failed:
             return instr_len
@@ -52,5 +55,15 @@ def barcodes():
         
 if __name__ == "__main__":
 
+    # print("check_locked_substr(rgb)",check_locked_substr("rgbrgbrgbr","rgb"))
+
+    # print(do_minlen("rgbrgbrgbr"), "expect: 3")
+    # print(do_minlen("?rv"), "expect: 2")
+    # print(do_minlen("o??v???y"), "expect: 5")
+    # print(do_minlen("??bg?v??"), "expect: 4")
+    # print(do_minlen("??b?????"), "expect: 1")
+    # print(do_minlen("???"), "expect: 1")
+
     print(barcodes())
     # 13686 is too high
+    # 7262 is too low
