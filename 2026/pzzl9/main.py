@@ -21,7 +21,9 @@ def press_trns(screen:int, expr:str):
     return int(replaced)
 
 def press_oct(screen:int):
-    return oct(screen)
+    # Will I come back and actually implement decimal to octal peeling each digit off? Probably not.
+    the_octal_str = f"{screen:o}"
+    return int(the_octal_str)
 
 def press_bksp(screen:int):
     if int(screen / 10) >= 1:
@@ -35,13 +37,17 @@ def do_num_op(screen:int, operation:str, number:str):
         case "mult": return press_mult(screen, number)
         case "div": return press_div(screen, number)
         case "trns": return press_trns(screen, number)
-        case _: print("Hello!? Is anyone in there?")
+        case _:
+            print("Hello!? Is anyone in there?")
+            return -1
 
 def do_weird_op(screen:int, operation:str):
     match operation:
         case "oct": return press_oct(screen)
         case "bksp": return press_bksp(screen)
-        case _: print("Hello!? Is anyone in there 2?")
+        case _:
+            print("Hello!? Is anyone in there 2?")
+            return -1
 
 
 def sum_reachable():
@@ -77,8 +83,11 @@ def sum_reachable():
                     for num in nums:
                         new_seen.add(do_num_op(scrn,op,num))
         
+        print(new_seen)
         # There is some optimization here to only use new_seen from prev round for given round
-        seen.union(new_seen)
+        seen = seen.union(new_seen)
+
+    return sum([x for x in seen])
 
         
 if __name__ == "__main__":
