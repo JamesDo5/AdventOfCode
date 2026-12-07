@@ -19,7 +19,7 @@ def do_minlen(barcode):
         failed = False
 
         instr = barcode[:instr_len]
-        for barcode_chunk in range((int((len(barcode))/instr_len))+int(bool(len(barcode))/instr_len)):
+        for barcode_chunk_ind in range((int((len(barcode))/instr_len))+int(bool(len(barcode)/instr_len))):
             if '?' not in instr and check_locked_substr(barcode,instr):
                 return(instr_len)
 
@@ -27,7 +27,7 @@ def do_minlen(barcode):
                 break
 
             for instr_ind in range(instr_len):
-                barcode_ind = (barcode_chunk*instr_len)+instr_ind
+                barcode_ind = (barcode_chunk_ind*instr_len)+instr_ind
                 if failed or barcode_ind > len(barcode)-1:
                     break
 
@@ -54,16 +54,4 @@ def barcodes():
 
         
 if __name__ == "__main__":
-
-    # print("check_locked_substr(rgb)",check_locked_substr("rgbrgbrgbr","rgb"))
-
-    # print(do_minlen("rgbrgbrgbr"), "expect: 3")
-    # print(do_minlen("?rv"), "expect: 2")
-    # print(do_minlen("o??v???y"), "expect: 5")
-    # print(do_minlen("??bg?v??"), "expect: 4")
-    # print(do_minlen("??b?????"), "expect: 1")
-    # print(do_minlen("???"), "expect: 1")
-
     print(barcodes())
-    # 13686 is too high
-    # 7262 is too low
