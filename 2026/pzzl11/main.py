@@ -31,6 +31,8 @@ def middl():
         top.append(nxt)
         last = nxt
 
+    # print(top)
+
     # Build the next row below it
     the_whole_thing = [top]
     middle_index = int((len(top)-1)/2)
@@ -40,13 +42,14 @@ def middl():
         next_row = [start_node]
         for j in range(1,len(top)):
             prevnode_conns = node2conns[next_row[j-1]]
-            abovenode_conns = node2conns[the_whole_thing[i-1][j]]
+            abovenode_conns = set(node2conns[the_whole_thing[i-1][j]])
+            abovenode_conns.remove(the_whole_thing[i-1][j-1])
             next_row.append(prevnode_conns.intersection(abovenode_conns).pop())
+        # print(next_row)
         the_whole_thing.append(next_row)
     
-
     return the_whole_thing[-1][middle_index]
         
 if __name__ == "__main__":
-    # My input is a 41x41 grid (Node degree:count 4:1521, 3:156, 2:4, total 1681)
+    # My input is a 41x41 grid (Node degrees:count 4:1521, 3:156, 2:4, total 1681)
     print(middl())
