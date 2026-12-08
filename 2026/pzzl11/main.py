@@ -1,0 +1,52 @@
+from collections import defaultdict
+# Day 6: Obscured Airfield
+
+def middl():
+    node2conns = defaultdict(set)
+    with open("input.txt", 'r') as file:
+        for line in file:
+            l = line.strip()
+            k = l.split('-')[0]
+            for v in l.split('-')[1].split(','):
+                node2conns[k].add(v)
+                node2conns[v].add(k)
+    
+    degree2nodes = defaultdict(set)
+    for node,conns in node2conns.items():
+        degree2nodes[len(conns)].add(node)
+    
+    # Build top edge
+    last = degree2nodes[2].pop()
+    top = [last]
+    nxt = node2conns[last].pop()
+    top.append(nxt)
+    last = nxt
+    while last in degree2nodes[3] and last not in degree2nodes[2]:
+        the_potential_nxts = set(node2conns[last])
+        nxt = ""
+        for nxt_cand in the_potential_nxts:
+            if nxt_cand in degree2nodes[3].union(degree2nodes[2]) and nxt_cand != top[-2]:
+                nxt = nxt_cand
+                break
+        top.append(nxt)
+        last = nxt
+
+    # Build the next row below it
+    the_whole_thing = [top]
+    middle_index = int((len(top)-1)/2)
+    for i in range(1,middle_index+1):
+        other_conns_for_startnode = {the_whole_thing[i-1][1],the_whole_thing[i-2][0]} if i > 1 else {the_whole_thing[i-1][1]}
+        start_node = set(node2conns[ the_whole_thing[i-1][0] ]).difference(other_conns_for_startnode).pop()
+        next_row = [start_node]
+        for j in range(1,len(top)):
+            prevnode_conns = node2conns[next_row[j-1]]
+            abovenode_conns = node2conns[the_whole_thing[i-1][j]]
+            next_row.append(prevnode_conns.intersection(abovenode_conns).pop())
+        the_whole_thing.append(next_row)
+    
+
+    return the_whole_thing[-1][middle_index]
+        
+if __name__ == "__main__":
+    # My input is a 41x41 grid (Node degree:count 4:1521, 3:156, 2:4, total 1681)
+    print(middl())
