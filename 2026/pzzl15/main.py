@@ -1,7 +1,6 @@
 from collections import defaultdict
 
 def password():
-    node2conns = defaultdict(set)
     with open("input.txt", 'r') as file:
         seed = file.readline().strip()[6:]
         pw_start = int(file.readline().strip()[15:])
